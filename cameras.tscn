@@ -1,0 +1,97 @@
+[gd_scene format=3 uid="uid://cf6w1n2kojleq"]
+
+[ext_resource type="Texture2D" uid="uid://b3w5dvekq4k8i" path="res://Assets/camera1.png" id="1_icryj"]
+[ext_resource type="Script" uid="uid://dfvwq4a6xvy17" path="res://Scripts/cameraswapper.gd" id="1_yb8pb"]
+[ext_resource type="Texture2D" uid="uid://byw07yfht8kej" path="res://Assets/map.png" id="2_tqgpq"]
+[ext_resource type="Texture2D" uid="uid://dq1jhenmq5gyk" path="res://Assets/camera2.png" id="4_n8fnm"]
+[ext_resource type="Texture2D" uid="uid://b1iwqy5jrjssg" path="res://Assets/camera3.png" id="4_rds2c"]
+[ext_resource type="Texture2D" uid="uid://p7jukhsw3w5y" path="res://Assets/camera4.png" id="5_ctxfh"]
+[ext_resource type="Texture2D" uid="uid://boujhid6xasnd" path="res://Assets/camera5.png" id="6_fenfo"]
+[ext_resource type="Texture2D" uid="uid://dlwred0hu3y42" path="res://Assets/camera6.png" id="7_lxq8y"]
+[ext_resource type="Texture2D" uid="uid://di6xpw5lg8oha" path="res://Assets/camera1F.png" id="9_7gcl1"]
+[ext_resource type="Texture2D" uid="uid://dh5q5pq21x2g6" path="res://Assets/camera2F.png" id="10_7tyt0"]
+[ext_resource type="Texture2D" uid="uid://dnsol86q8c8xc" path="res://Assets/camera5F.png" id="11_rutrv"]
+
+[node name="Node2D" type="Node2D" unique_id=1347872231]
+script = ExtResource("1_yb8pb")
+
+[node name="Camera1" type="Sprite2D" parent="." unique_id=560927880]
+visible = false
+position = Vector2(582.25, 326.25)
+scale = Vector2(0.60494787, 0.599537)
+texture = ExtResource("1_icryj")
+
+[node name="Camera2" type="Sprite2D" parent="." unique_id=755804466]
+visible = false
+position = Vector2(574.75, 325.50003)
+scale = Vector2(0.60234374, 0.60462964)
+texture = ExtResource("4_n8fnm")
+
+[node name="Camera3" type="Sprite2D" parent="." unique_id=1630602525]
+visible = false
+position = Vector2(581.00006, 328.5)
+scale = Vector2(0.6083333, 0.6194445)
+texture = ExtResource("4_rds2c")
+
+[node name="Camera4" type="Sprite2D" parent="." unique_id=1476386591]
+visible = false
+position = Vector2(575.50006, 321.5)
+scale = Vector2(0.6046875, 0.6064815)
+texture = ExtResource("5_ctxfh")
+
+[node name="Camera5" type="Sprite2D" parent="." unique_id=681297946]
+visible = false
+position = Vector2(576, 322.5)
+scale = Vector2(0.60520834, 0.6009259)
+texture = ExtResource("6_fenfo")
+
+[node name="Camera6" type="Sprite2D" parent="." unique_id=1907887601]
+visible = false
+position = Vector2(578.75006, 327.25)
+scale = Vector2(0.6033853, 0.6087963)
+texture = ExtResource("7_lxq8y")
+
+[node name="DirectionalLight2D" type="DirectionalLight2D" parent="." unique_id=992950446]
+energy = 0.9
+blend_mode = 1
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1448578714]
+
+[node name="Map" type="Sprite2D" parent="CanvasLayer" unique_id=930081643]
+position = Vector2(1016.00006, 538)
+scale = Vector2(0.1171875, 0.15370369)
+texture = ExtResource("2_tqgpq")
+
+[node name="light" type="Button" parent="CanvasLayer" unique_id=1884849696]
+offset_left = 66.0
+offset_top = 556.0
+offset_right = 255.0
+offset_bottom = 626.0
+text = "Light"
+
+[node name="Button" type="Button" parent="CanvasLayer" unique_id=170260132]
+offset_left = 334.00006
+offset_top = 559.0
+offset_right = 781.00006
+offset_bottom = 637.0
+text = "Close"
+
+[node name="Camera1F" type="Sprite2D" parent="." unique_id=551038088]
+visible = false
+position = Vector2(576, 326.5)
+scale = Vector2(0.60625, 0.6175926)
+texture = ExtResource("9_7gcl1")
+
+[node name="Camera2F" type="Sprite2D" parent="." unique_id=1173506117]
+visible = false
+position = Vector2(582.5, 331)
+scale = Vector2(0.6140625, 0.6203704)
+texture = ExtResource("10_7tyt0")
+
+[node name="Camera5F" type="Sprite2D" parent="." unique_id=1950626920]
+position = Vector2(577.5, 299)
+scale = Vector2(0.60364586, 0.63703704)
+texture = ExtResource("11_rutrv")
+
+[connection signal="pressed" from="CanvasLayer/light" to="." method="_on_light_pressed"]
+[connection signal="pressed" from="CanvasLayer/Button" to="." method="_on_button_pressed"]
